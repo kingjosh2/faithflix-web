@@ -1,3 +1,4 @@
+```jsx
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
 
@@ -69,32 +70,35 @@ export default function App() {
   return (
     <div style={{ background: '#000', color: '#fff', minHeight: '100vh', fontFamily: 'sans-serif' }}>
       {/* HEADER */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', padding: '15px 20px', alignItems: 'center', position: 'fixed', top: 0, width: '100%', boxSizing: 'border-box', background: 'linear-gradient(#000, transparent)', zIndex: 10 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', padding: '15px 20px', alignItems: 'center', position: 'sticky', top: 0, width: '100%', boxSizing: 'border-box', background: 'linear-gradient(#000, transparent)', zIndex: 10 }}>
         <h1 style={{ color: '#e50914', margin: 0 }}>FAITHFLIX</h1>
         <input placeholder="🔍 Search movies..." value={search} onChange={e => setSearch(e.target.value)} style={{ padding: 8, borderRadius: 20, border: 'none', width: 160 }} />
       </div>
 
-      {/* HERO */}
-      {hero && !search && (
-        <div style={{ height: '70vh', position: 'relative', display: 'flex', alignItems: 'flex-end' }}>
-          <img src={hero.poster_url} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.6 }} />
-          <div style={{ position: 'relative', padding: 25 }}>
-            <h1 style={{ fontSize: 42, margin: 0 }}>{hero.title}</h1>
-            <p style={{ maxWidth: 500 }}>{hero.description}</p>
-            <button onClick={() => setSelected(hero)} style={btnWhite}>▶ Play</button>
-            <button onClick={() => setSelected(hero)} style={btnGrey}>More Info</button>
+      {/* CONTENT */}
+      <div style={{ paddingTop: 70 }}>
+        {/* HERO */}
+        {hero && !search && (
+          <div style={{ height: '70vh', position: 'relative', display: 'flex', alignItems: 'flex-end' }}>
+            <img src={hero.poster_url} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.6 }} />
+            <div style={{ position: 'relative', padding: 25 }}>
+              <h1 style={{ fontSize: 42, margin: 0 }}>{hero.title}</h1>
+              <p style={{ maxWidth: 500 }}>{hero.description}</p>
+              <button onClick={() => setSelected(hero)} style={btnWhite}>▶ Play</button>
+              <button onClick={() => setSelected(hero)} style={btnGrey}>More Info</button>
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* ROWS */}
-      <div style={{ padding: 20 }}>
-        {search ? <h2>Results for "{search}"</h2> : <>
-          {top10.length > 0 && <><h2>🔥 Top 10 Today</h2><Row movies={top10} onClick={setSelected} /></>}
-          <h2>🎬 All Movies</h2>
-        </>}
-        <Row movies={search ? filtered : movies} onClick={setSelected} />
-        {movies.length === 0 && <p style={{ color: '#aaa' }}>No movies yet. Go to Admin to publish your first movie.<br />Admin link: add <b>#admin</b> to your site URL, e.g. yoursite.netlify.app/#admin</p>}
+        {/* ROWS */}
+        <div style={{ padding: 20 }}>
+          {search ? <h2>Results for "{search}"</h2> : <>
+            {top10.length > 0 && <><h2>🔥 Top 10 Today</h2><Row movies={top10} onClick={setSelected} /></>}
+            <h2>🎬 All Movies</h2>
+          </>}
+          <Row movies={search ? filtered : movies} onClick={setSelected} />
+          {movies.length === 0 && <p style={{ color: '#aaa' }}>No movies yet. Go to Admin to publish your first movie.<br />Admin link: add <b>#admin</b> to your site URL, e.g. yoursite.netlify.app/#admin</p>}
+        </div>
       </div>
 
       {/* VIDEO PLAYER POPUP */}
@@ -128,3 +132,4 @@ function Row({ movies, onClick }) {
 const input = { padding: 12, borderRadius: 6, border: '1px solid #333', background: '#111', color: '#fff' }
 const btnWhite = { background: '#fff', color: '#000', padding: '10px 22px', border: 'none', borderRadius: 4, fontWeight: 'bold', marginRight: 10 }
 const btnGrey = { background: '#555', color: '#fff', padding: '10px 22px', border: 'none', borderRadius: 4, fontWeight: 'bold' }
+```
