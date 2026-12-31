@@ -1,4 +1,3 @@
-```jsx
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
 
@@ -132,4 +131,3 @@ function Row({ movies, onClick }) {
 const input = { padding: 12, borderRadius: 6, border: '1px solid #333', background: '#111', color: '#fff' }
 const btnWhite = { background: '#fff', color: '#000', padding: '10px 22px', border: 'none', borderRadius: 4, fontWeight: 'bold', marginRight: 10 }
 const btnGrey = { background: '#555', color: '#fff', padding: '10px 22px', border: 'none', borderRadius: 4, fontWeight: 'bold' }
-```
